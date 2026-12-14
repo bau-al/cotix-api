@@ -1,21 +1,22 @@
 # cotix-api
 
-To install dependencies:
-
+# Instalación
 ```bash
 bun install
 ```
 
-To run:
-
 ```bash
-bun run index.ts
+bun run dev
 ```
 
-To type check:
+# De que va?
+Es una api para ver las diferentes cotizaciones del dolar al peso argentino y más datos.
 
-```bash
-bun check
-```
+Rutas:
+    - `/cotizaciones`: cotizaciones (dolar oficial, blue, tarjeta, etc)
+    - `/blue-historico`: ultimos 5 años del valor del dolar blue
+    - `/feriados`: que dias son feriados
 
-This project was created using `bun init` in bun v1.4.3. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+# Fuentes
+[DolarHoy](https://dolarhoy.com)
+[BCRA](https://www.bcra.gob.ar/consulta-feriados-bancarios/)

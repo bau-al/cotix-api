@@ -1,0 +1,20 @@
+{
+  "name": "cotix-api",
+  "module": "index.ts",
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check",
+    "dev": "bun run --hot src/index.ts"
+  },
+  "type": "module",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "hono": "^5.0.3"
+  }
+}

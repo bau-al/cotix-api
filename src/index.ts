@@ -1,11 +1,11 @@
 import { Hono } from 'hono';
-import { Index, BlueHistorico, Cotizaciones, Feriados } from './routes/router';
+import { Index, BlueHistorico, Cotizaciones, Feriados } from './routes/router.api';
 
 export const app = new Hono()
-    .route('/', BlueHistorico)
-    .route('/', Cotizaciones)
-    .route('/', Feriados)
-    .route('/', Index)
+    .route('/api', BlueHistorico)
+    .route('/api', Cotizaciones)
+    .route('/api', Feriados)
+    .route('/api', Index)
 
 app.onError((err, c) => {
     console.log(err);

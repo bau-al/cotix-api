@@ -14,6 +14,7 @@
   },
   "type": "module",
   "dependencies": {
+    "@hono/bun": "^1.0.2",
     "cheerio": "^1.2.0",
     "hono": "^5.0.3"
   }

@@ -1,18 +1,16 @@
 import { Hono } from 'hono';
-import { html } from 'hono/html';
 import extraerDolar from '../api/fetchHistorico.api';
-import Medidas from '../api/fetchHistorico.api';
 import cotizaciones from '../api/fetchCotizacion.api';
 import extraerFeriados from '../api/fetchFeriados.api';
+import { serveStatic } from '@hono/bun';
 
 export const Index = new Hono()
-    .get('/', async (c) => {
-        return c.html(html`
-            <h1>Índice</h1><br/>
-            <a href="/api/blue-historico">Blue histórico</a><br/>
-            <a href="/api/feriados">Feriados</a><br/>
-            <a href="/api/cotizaciones">Cotizaciones</a><br/>`)
-    })
+    .use('/', serveStatic({ root: "./frontend/global" }))
+    .get('/', serveStatic({ path: "./src/frontend/index.html" }))
+
+export const About = new Hono()
+    .use('/about', serveStatic({ root: "./frontend/global" }))
+    .get('/about', serveStatic({ path: "./src/frontend/about.html" }))
 
 export const BlueHistorico = new Hono()
     .get('/blue-historico/:medida', async (c) => {

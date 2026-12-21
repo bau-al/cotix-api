@@ -5,7 +5,7 @@ const limpiarDH = (s: string) =>
 
 async function cotizaciones() {
     try {
-        let response = await fetch("https://dolarhoy.cm");
+        let response = await fetch("https://dolarhoy.com");
         if (await !response.ok) { throw new Error("Proveedor #1 no funciona") }
         const html = await (response).text();
         const $ = cheerio.load(html);
@@ -16,8 +16,8 @@ async function cotizaciones() {
             compra: limpiarDH($(el).find(".compra .val").first().text()),
             venta: limpiarDH($(el).find(".venta .val").first().text()),
         }))
-        .get()
-        .filter((x) => x.nombre && (x.compra || x.venta))
+            .get()
+            .filter((x) => x.nombre && (x.compra || x.venta))
 
     } catch (error) {
 
@@ -26,18 +26,22 @@ async function cotizaciones() {
         const html = await (response).text();
         const $ = cheerio.load(html);
 
-        return $(".dolar-subgroup")
-            .map((_, el) => ({
-                cotizacion: $(el).find("li").map((_, li) => ({
-                    nombre: $(li).find(".com-link.link-container-currency-data").first().text() || "Dolar Mayorista",
-                    compra: parseFloat($(li).find(".com-text.--sixxs").first().text().replace("Compra$", "").split("Venta$")[0]) || "no data",
-                    venta: parseFloat($(li).find(".com-text.--sixxs").first().text().replace("Compra$", "").split("Venta$")[1])  || "no data",
-                }))
-                .get()
-            }))
-            .get()
-        
+        let data = $(".dolar-subgroup")
+            .toArray()
+            .flatMap((el) => $(el).find("li").map((_, li) => {
+                let texto = $(li).find(".com-text.--sixxs").first().text().replace("Compra$", "");
+                let [compra, venta] = texto.split("Venta$");
 
+                return {
+                    nombre: $(li).find(".com-link.link-container-currency-data").first().text() || "Dolar Mayorista",
+                    compra: parseFloat(compra ?? "") || "no data",
+                    venta: parseFloat(venta ?? "") || "no data",
+                };
+            })
+            .get()
+            );
+
+        return data;
     }
 }
 
